@@ -15,9 +15,9 @@ def sp_adder():
 
     for sp_post in sp_posts:
         source_uuid = source_service().get(name=sp_post.get('source'))
-        print(sp_post.get('category'))
         category_uuid = category_service().get(label=sp_post.get('category'))
-        sp_post.update({'source': source_uuid.id})
+        other_id = source_service().get(name = "OTHER")
+        sp_post.update({'source': source_uuid.id if source_uuid.id is not None else other_id.id})
         sp_post.update({'category': category_uuid.id})
 
         post_service().add(**sp_post)
@@ -31,8 +31,8 @@ def uns_adder():
     for uns_post in uns_posts:
         source_uuid = source_service().get(name=uns_post.get('source'))
         category_uuid = category_service().get(label=uns_post.get('category'))
-
-        uns_post.update({'source': source_uuid.id})
+        other_id = source_service().get(name= "OTHER")
+        uns_post.update({'source': source_uuid.id if source_uuid is not None else other_id.id})
         uns_post.update({'category': category_uuid.id})
 
         post_service().add(**uns_post)

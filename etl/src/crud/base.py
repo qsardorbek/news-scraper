@@ -17,7 +17,7 @@ class BaseService(ABC, Generic[T]):
                 s.add(instance);
                 s.commit();
         except IntegrityError:
-            print("IntegrityError")
+            print("Already in DB")
             s.rollback()
         except SQLAlchemyError as e:
             s.rollback()
