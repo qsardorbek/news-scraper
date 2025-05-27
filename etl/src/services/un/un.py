@@ -7,7 +7,6 @@ def un_scrape():
         url = settings.u_base_api,
         params={
             'page':1,
-            'fresh':True
         }
     )
     posts_a:list = []
